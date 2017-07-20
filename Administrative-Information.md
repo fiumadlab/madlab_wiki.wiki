@@ -1,4 +1,3 @@
-# Administrative Information
 ## New Research Assistant Instructions
 ## Room Reservation
 ## SONA Systems Instructions
