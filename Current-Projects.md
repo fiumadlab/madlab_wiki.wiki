@@ -1,4 +1,3 @@
-# Current Projects
 ## CMIND
 ## WMAZE
 ## EMU
