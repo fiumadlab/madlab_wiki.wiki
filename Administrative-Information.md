@@ -4,7 +4,7 @@
 * Access Request Form
 * Code of Conduct Form
 * CITI Training Certificate of Completion
-* Go to [Citi Program](citiprogram.org) and complete SBRCR and HIPS
+* Go to [Citi Program](https://citiprogram.org) and complete SBRCR and HIPS
 * Make sure to complete module with “Belmont Report” in it
 * Copy of Panther ID
 * Background Release Forms
@@ -14,7 +14,7 @@
 #### To acquire AD Accounts
 * Volunteer A and B forms
 * POI Form
-#### All forms available [here](https://drive.google.com/folderviewid=0B3rBenvJ56pUfjhEcGpFVndieHItSWNLaXI4TXZ2dFIxMEs5SG1CV3dLNmZ3cEhDRTZCY3M&usp=sharing).
+#### All forms available [here](https://drive.google.com/open?id=0B3rBenvJ56pUfjhEcGpFVndieHItSWNLaXI4TXZ2dFIxMEs5SG1CV3dLNmZ3cEhDRTZCY3M).
 * Once complete, send all forms to: [Carolina Ochoa](caochoa@fiu.edu) and [Stephanie Aristide](saristid@fiu.edu) 
 New RA - Things to Do:
 Create an account on http://www.codecademy.com/
