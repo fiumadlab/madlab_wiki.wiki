@@ -20,8 +20,8 @@ TAKES ~7-8 HOURS PER PARTICIPANT TO RUN...SOMETIMES LONGER!!!
 
 Once the recon-all job has finished (without any errors) navigate to the appropriate directory to make sure all of the directories and files are there.  Type on the command line (make sure you have the correct project environment loaded):
 
-            `cd /home/data/madlab/surfaces/{PROJECT NAME}`
-            `ls`
+            `cd /home/data/madlab/surfaces/{PROJECT NAME}
+            ls`
 
 You should see a bunch of directories that are named the subject ids.  If you 'cd' into a single participant's directory you should see the following directories:
 `bem  label  mri  scripts  src  stats  surf  tmp  touch  trash`
