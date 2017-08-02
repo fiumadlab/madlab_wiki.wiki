@@ -1,7 +1,16 @@
 ## IF DATA IS ON XNAT
 1. Connect to the FIU Network (FIU_SECUREWIFI) or via VPN if off campus
-2. Navigate to the [FIU XNAT Server](xnat.fiu.edu:8080)
+2. Navigate to the [FIU XNAT Server](http://xnat.fiu.edu)
+3. Log in using your credentials
+4. Navigate to the page for the specific study you're working on.
+5. Select the Subject from the list of subjects.
+6. Select MR Session
+7. Select Manage Files, then in the menu that pops up, uncheck all of the SNAPSHOTS
+8. Select Download
+9. After the Download has finished, extract the .zip archive
+10. Copy the data to the HPC using a command of the following form `scp -r extracted_directory_name loginname@hpclogin02.fiu.edu:/home/data/madlab/dicoms/experimentname/subjectname/`
 
+This process may take some time
 ## IF DATA IS ON A CD
 1. Put CD containing DICOM files into the portable CD drive attached to computer.
 2. Wait for CD drive to load.
