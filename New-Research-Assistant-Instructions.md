@@ -21,4 +21,3 @@
 * Start the Bash Module (“Learn the Command Line”)
 * OR, in lieu of Python Module, register for “Programming for Everybody” on Coursera.com
 * Complete UM MRI Training (Contact Melyza for dates/times - mcasanova@miami.edu)
-## Room Reservation
