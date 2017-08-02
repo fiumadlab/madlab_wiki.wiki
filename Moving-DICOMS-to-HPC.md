@@ -8,7 +8,8 @@
 7. Select Manage Files, then in the menu that pops up, uncheck all of the SNAPSHOTS
 8. Select Download
 9. After the Download has finished, extract the .zip archive
-10. Copy the data to the HPC using a command of the following form `scp -r extracted_directory_name loginname@hpclogin02.fiu.edu:/home/data/madlab/dicoms/experimentname/subjectname/`
+10. Copy the data to the HPC using a command of the following form 
+`scp -r extracted_directory_nameloginname@hpclogin02.fiu.edu:/home/data/madlab/dicoms/experimentname/subjectname/`
 
 This process may take some time
 ## IF DATA IS ON A CD
