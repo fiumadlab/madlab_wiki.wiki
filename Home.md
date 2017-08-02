@@ -5,7 +5,6 @@ Welcome to the Memory and Development (MaD) Lab wiki. This wiki is to provide re
 * [Room Reservations](https://github.com/madlab-fiu/madlab_resources/wiki/Room-Reservations)
 * [Sona Instructions](https://github.com/madlab-fiu/madlab_resources/wiki/Sona-Instructions)
 * [IRB Protocols](https://github.com/madlab-fiu/madlab_resources/wiki/IRB-Protocols)
-* [Participant Counts](https://github.com/madlab-fiu/madlab_resources/wiki/Participant-Counts)
 * [Lab Equipment](https://github.com/madlab-fiu/madlab_resources/wiki/Lab-Equipment)
 ### Steps for MRI Data Analysis
 * [Moving DICOMs to HPC](https://github.com/madlab-fiu/madlab_resources/wiki/Moving-DICOMS-to-HPC)
