@@ -78,6 +78,7 @@ Below I'll briefly describe what this script is doing.  The main function in thi
 
 The first node in this nipype script is the datasource node.  It is responsible for loading the relevant data using glob like functionalities (i.e., it can use wild cards '*' to load all contents of directories).  This is one of the two places that you'll need to modify for each project.  It should look something like:
 
+![Datasource Node](https://github.com/madlab-fiu/madlab_resources/blob/master/wiki_images/datasource_node.png)
 
 
 The next node renames things so that identically named things don't conflict (i.e., bold.nii.gz from the first run doesn't conflict with bold.nii.gz from the second run).  This should also be changed to reflect the specific project.
@@ -95,6 +96,7 @@ The next two nodes of the nipype script first convert things to floating point f
 
 
 *********** A COUPLE OF THINGS TO CONSIDER **********
+
 This script is created using nipype scripting which is implemented using python.  The syntax is slightly unique to nipype and python but there are a couple of things to keep in mind.  In python spaces matter.  So a lot of the spacing that you see in this script has to be indented 4 spaces because these nodes are all defined within a function.  That said, the remaining spacing is used to aid in readability, they're not absolutely necessary but once you go down that spacing path you should probably stick with it. The typically rule of thumb is space according to bracket '[]' or parentheses '()'
 
 The other thing to consider is in nipype each node is a processing step that can be conceptualized when everything is put together as an 'acyclic graph'.  That said each node in the graph needs to be connected and there are many ways (i.e., syntax) for doing that.  See here.  The syntax that I've adopted is to connect each node after it is created with the following connect function:
