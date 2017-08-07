@@ -17,7 +17,7 @@
 * [LSF Scheduler, Jobs, and Queues](https://github.com/madlab-fiu/madlab_resources/wiki/LSF-Scheduler-Jobs-and-Queues)
 * [Open Remote Jupyter Notebook](https://github.com/madlab-fiu/madlab_resources/wiki/Open-Remote-Jupyter-Notebook)
 * [R Statistical Programming Language](https://github.com/madlab-fiu/madlab_resources/wiki/R-Statistical-Programming)
-* [Setting up Miniconda Environments](https://github.com/madlab-fiu/madlab_resources/wiki/Miniconda-Environments) To Be Completed
+* [Setting up Miniconda Environments](https://github.com/madlab-fiu/madlab_resources/wiki/Miniconda-Environments)
 * [Creating a New Github Repository](https://help.github.com/articles/create-a-repo/)
 * [Adding Files to a Github Repository](https://help.github.com/articles/adding-a-file-to-a-repository-using-the-command-line/)
 * [Syncing a Github Fork](https://help.github.com/articles/syncing-a-fork/)
