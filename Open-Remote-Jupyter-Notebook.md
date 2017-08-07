@@ -41,8 +41,8 @@ The overall idea of the command is to tell SSH to connect to the remote machine,
 
 **Important: 5000 and 7000 were arbitrarily chosen.  If multiple users are using this functionality they'll need to select different port numbers.**
 
-STEP 6:
-On your local machine (e.g., laptop) open your preferred web browser (e.g., chrome) and type in the URL field:
+**STEP 6:
+On your local machine (e.g., laptop) open your preferred web browser (e.g., chrome) and type in the URL field**:
 
 `http://localhost:8888`
 
