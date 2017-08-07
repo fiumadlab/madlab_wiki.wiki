@@ -29,7 +29,7 @@ Example: `jupyter notebook --no-browser --port=7000`
 _Important: 7000 was chosen randomly.  If multiple users will be utilizing this functionality they'll need to direct their separate jupyter notebook sessions to distinct ports._
 
 **Step 5:
-Open up a terminal on your local machine (e.g., laptop) and access the port using an SSH tunnel with port forwarding.**  The command for this looks like:
+Open up a terminal on your local machine (e.g., laptop) and access the port using an SSH tunnel with port forwarding.  The command for this looks like**:
 
 `ssh -N -f -L localhost:8888:localhost:7000 amattfel@hpclogin01.fiu.edu`
 
