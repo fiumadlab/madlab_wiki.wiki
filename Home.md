@@ -11,12 +11,23 @@ Welcome to the Memory and Development (MaD) Lab wiki. This wiki is to provide re
 * [DICOM Conversion](https://github.com/madlab-fiu/madlab_resources/wiki/DICOM-Conversion)
 * [Freesurfer Recon_All, Quality Assurance, and Resubmission](https://github.com/madlab-fiu/madlab_resources/wiki/Freesurfer-Recon_all-Quality-Assurance-and-Resubmission)
 * [Preprocessing](https://github.com/madlab-fiu/madlab_resources/wiki/Preprocessing)
-* [Normalization](https://github.com/madlab-fiu/madlab_resources/wiki/Normalization)
-* [First Level Analysis](https://github.com/madlab-fiu/madlab_resources/wiki/First-Level-Analysis)
-* [Second Level Analysis](https://github.com/madlab-fiu/madlab_resources/wiki/Second-Level-Analysis)
-* [Group Level Analysis](https://github.com/madlab-fiu/madlab_resources/wiki/Group-Level-Analysis)
+* [Normalization](https://github.com/madlab-fiu/madlab_resources/wiki/Normalization) To Be Completed
+* [First Level Analysis](https://github.com/madlab-fiu/madlab_resources/wiki/First-Level-Analysis) To Be Completed
+* [Second Level Analysis](https://github.com/madlab-fiu/madlab_resources/wiki/Second-Level-Analysis) To Be Completed
+* [Group Level Analysis](https://github.com/madlab-fiu/madlab_resources/wiki/Group-Level-Analysis) To Be Completed
 ### Useful Information
-
+* [LSF Scheduler, Jobs, and Queues]((https://github.com/madlab-fiu/madlab_resources/wiki/LSF-Scheduler-Jobs-and-Queues) To Be Completed
+* [Open Remote Jupyter Notebook]((https://github.com/madlab-fiu/madlab_resources/wiki/Open-Remote-Jupyter-Notebook) To Be Completed
+* [R Statistical Programming Language]((https://github.com/madlab-fiu/madlab_resources/wiki/R-Statistical-Programming) To Be Completed
+* [Setting up Miniconda Environments](https://github.com/madlab-fiu/madlab_resources/wiki/Miniconda-Environments) To Be Completed
+* [Creating a New Github Repository](https://help.github.com/articles/create-a-repo/)
+* [Adding Files to a Github Repository](https://help.github.com/articles/adding-a-file-to-a-repository-using-the-command-line/)
+* [Syncing a Github Fork](https://help.github.com/articles/syncing-a-fork/)
 ### Current Projects
-
+* [CMIND](https://github.com/madlab-fiu/cmind)
+* [EMU](https://github.com/madlab-fiu/emu)
+* [WMAZE](https://github.com/madlab-fiu/wmaze)
+* [LOSSAVER](https://github.com/madlab-fiu/lossaver)
+* [SEQTRD](https://github.com/madlab-fiu/seqtrd)
+* [TOLERANCE](https://github.com/madlab-fiu/tolerance)
 ### Knowledge Repository
