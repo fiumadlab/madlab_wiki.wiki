@@ -28,4 +28,3 @@
 * [LOSSAVER](https://github.com/madlab-fiu/lossaver)
 * [SEQTRD](https://github.com/madlab-fiu/seqtrd)
 * [TOLERANCE](https://github.com/madlab-fiu/tolerance)
-### Knowledge Repository
