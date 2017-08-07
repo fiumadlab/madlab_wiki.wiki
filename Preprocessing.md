@@ -1,6 +1,6 @@
 When task related BOLD fMRI data (maybe resting too...though I may create a resting-specific script) has been collected we need to run these scripts.  
 
-It will submit jobs that will perform all of the preprocessing steps: motion correction, slice-timing correction, temporal filtering, co-registration, spatial smoothing, etc... For an exhaustive explanation of all of these steps and why we do them please see [Chapter 3](https://drive.google.com/drive/folders/0B7bEICeM2RXoTWxIaVlYRDZjUGs) of the following fmri_data_analysis.pdf textbook.
+It will submit jobs that will perform all of the preprocessing steps: motion correction, slice-timing correction, temporal filtering, co-registration, spatial smoothing, etc... For an exhaustive explanation of all of these steps and why we do them please see [Chapter 3](https://drive.google.com/drive/folders/0B7bEICeM2RXoTWxIaVlYRDZjUGs).
 
 First you'll need to navigate to the following directory:
 
