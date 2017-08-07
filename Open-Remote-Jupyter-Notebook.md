@@ -39,7 +39,7 @@ Open up a terminal on your local machine (e.g., laptop) and access the port usin
 
 The overall idea of the command is to tell SSH to connect to the remote machine, not read data from stdin and go into the background successfully after establishing the port forwards.
 
-**Important: 5000 and 7000 were arbitrarily chosen.  If multiple users are using this functionality they'll need to select different port numbers.**
+_Important: 5000 and 7000 were arbitrarily chosen.  If multiple users are using this functionality they'll need to select different port numbers._
 
 **STEP 6:
 On your local machine (e.g., laptop) open your preferred web browser (e.g., chrome) and type in the URL field**:
