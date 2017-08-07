@@ -1,5 +1,5 @@
 * **The neurobiology of motivation, learning, and decision-making in adults and adolescents with and without ADHD**           
-   ID: 103023&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Exp. Date: Nov 6, 2016
+   ID: 103023&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Exp. Date: Nov 6, 2016
 * **Analysis of large freely available neuroimaging data sets**                                                                                                                 
    ID: 103075&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Exp. Date:
 * **Examining the neurobiology of tolerance to CNS stimulants in attention-deficit/hyperactivity disorder**                                 
