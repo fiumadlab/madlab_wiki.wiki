@@ -16,7 +16,7 @@ Welcome to the Memory and Development (MaD) Lab wiki. This wiki is to provide re
 * [Second Level Analysis](https://github.com/madlab-fiu/madlab_resources/wiki/Second-Level-Analysis) To Be Completed
 * [Group Level Analysis](https://github.com/madlab-fiu/madlab_resources/wiki/Group-Level-Analysis) To Be Completed
 ### Useful Information
-* [LSF Scheduler, Jobs, and Queues](https://github.com/madlab-fiu/madlab_resources/wiki/LSF-Scheduler-Jobs-and-Queues) To Be Completed
+* [LSF Scheduler, Jobs, and Queues](https://github.com/madlab-fiu/madlab_resources/wiki/LSF-Scheduler-Jobs-and-Queues)
 * [Open Remote Jupyter Notebook](https://github.com/madlab-fiu/madlab_resources/wiki/Open-Remote-Jupyter-Notebook) To Be Completed
 * [R Statistical Programming Language](https://github.com/madlab-fiu/madlab_resources/wiki/R-Statistical-Programming) To Be Completed
 * [Setting up Miniconda Environments](https://github.com/madlab-fiu/madlab_resources/wiki/Miniconda-Environments) To Be Completed
