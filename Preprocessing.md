@@ -45,7 +45,7 @@ This script then enters a 'for' loop and iterates over your subject list submitt
 
 It joins together the following strings with one white space between everything:
 
-'python {PROJECT NAME}_preproc.py 
+`python {PROJECT NAME}_preproc.py 
 -s {SUBJECT ID -- this is defined and changed above in the script} 
 -o {OUTDIR -- this is defined and changed above in the script} 
 -w {WORKDIR -- this is defined and changed above in the script} 
@@ -58,7 +58,7 @@ It joins together the following strings with one white space between everything:
 -t {YOUR PROJECT SPECIFIC REPETITION TIME [TR]} 
 -k {WHAT SPATIAL SMOOTHNESS - FWHM - YOU WANT TO IMPOSE ON YOUR DATA} 
 -n {NUMBER OF PRINCIPAL COMPONENTS YOU WANT TO EXTRACT FROM YOUR WHITE MATTER AND CSF MASKS} 
--v {WHICH VOLUME YOU WANT TO USE AS YOUR TEMPLATE IN YOUR MOTION CORRECTION ALGORITHM}'
+-v {WHICH VOLUME YOU WANT TO USE AS YOUR TEMPLATE IN YOUR MOTION CORRECTION ALGORITHM}`
 
 The components of the convertcmd that you'll most likely need to change (i.e., they'll vary across projects the most) are your script name (change from wmaze_preproc.py to seqtrd_preproc.py), the number of runs in your functional data (-r flag), your TR (-t flag; this may go down once we start utilizing multiband more on the new scanner), and the size of the smoothing kernel you want to impose (-k flag; general rule of thumb is about 2x your acquired resolution, however for smaller anatomical areas averaging of unique signals (a.k.a., partial voluming) should be taken into account.
 
