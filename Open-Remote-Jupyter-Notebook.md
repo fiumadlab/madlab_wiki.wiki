@@ -1,35 +1,35 @@
 Here we are setting up the steps to open an jupyter notebook that is located on the cluster remotely on your local machine (i.e., your laptop or desktop).  This will allow the functionality and convenience of running an jupyter notebook on your laptop browser while accessing data and computational power afforded by the cluster.
 
-Step 1:
-ssh onto the cluster like you normally would.
+**Step 1:
+ssh onto the cluster like you normally would.**
 
 `ssh username@hpclogin01.fiu.edu`
 
 Example: `ssh amattfel@hpclogin01.fiu.edu`
 
-Step 2:
-Activate the environment you would like to use.
+**Step 2:
+Activate the environment you would like to use.**
 
 `projectname_env`
 
 Example: `emu_env`
 
-Step 3:
-Navigate to the directory that has the jupyter notebook that you want to work on.
+**Step 3:
+Navigate to the directory that has the jupyter notebook that you want to work on.**
 
 Example: `cd /home/data/madlab/scripts/wmaze`
 
-Step 4: 
-Type on the command line the following command to run jupyter without a browser directing it to a specific port, with XXXX replaced with a valid port number.
+**Step 4: 
+Type on the command line the following command to run jupyter without a browser directing it to a specific port, with XXXX replaced with a valid port number.**
 
 `jupyter notebook --no-browser --port=XXXX`
 
 Example: `jupyter notebook --no-browser --port=7000`
 
-**Important: 7000 was chosen randomly.  If multiple users will be utilizing this functionality they'll need to direct their separate jupyter notebook sessions to distinct ports.**
+_Important: 7000 was chosen randomly.  If multiple users will be utilizing this functionality they'll need to direct their separate jupyter notebook sessions to distinct ports._
 
-Step 5:
-Open up a terminal on your local machine (e.g., laptop) and access the port using an SSH tunnel with port forwarding.  The command for this looks like:
+**Step 5:
+Open up a terminal on your local machine (e.g., laptop) and access the port using an SSH tunnel with port forwarding.**  The command for this looks like:
 
 `ssh -N -f -L localhost:8888:localhost:7000 amattfel@hpclogin01.fiu.edu`
 
