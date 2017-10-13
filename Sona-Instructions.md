@@ -9,4 +9,4 @@ When you log in, you can Create a New Study, or View/Add/Edit a current study. E
 
 To give credit, select View Timeslots. Navigate to the participants name, and click "modify" on the far right and click "Grant Credit" and assign the appropriate.
 
-[Link to FIU Psychology Sona]('fiu.sona-systems.com')
+[Link to FIU Psychology Sona](https://fiu.sona-systems.com')
