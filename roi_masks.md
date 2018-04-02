@@ -4,7 +4,8 @@
 2. **Navigate to your new folder** containing the copied underlay image
 3. **Create a copy** of the underlay image for the mask:
 ```
-mri_convert /home/data/madlab/surfaces/{experiment}/{sub ID}/mri/brainmask.mgz brainmask.nii.gz
+mri_convert /home/data/madlab/surfaces/{experiment}/{sub ID}/mri/brainmask.mgz 
+brainmask.nii.gz
 ```
 
 4. **Open AFNI** by typing **"afni"** in terminal
