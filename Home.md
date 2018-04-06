@@ -15,6 +15,7 @@ Welcome to the Memory and Development (MaD) Lab  at Florida International Univer
 * [First Level Analysis](https://github.com/madlab-fiu/madlab_resources/wiki/First-Level-Analysis) To Be Completed
 * [Second Level Analysis](https://github.com/madlab-fiu/madlab_resources/wiki/Second-Level-Analysis) To Be Completed
 * [Group Level Analysis](https://github.com/madlab-fiu/madlab_resources/wiki/Group-Level-Analysis) To Be Completed
+* [DWI](https://github.com/madlab-fiu/madlab_wiki/wiki/DWI) To Be Completed
 ### Additional Data Analyses
 * [Creating ROI Masks in AFNI](https://github.com/madlab-fiu/madlab_resources/wiki/roi_masks)
 ### Useful Information
