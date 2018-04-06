@@ -6,4 +6,4 @@
 
 ## Probabilistic Tractography
 
-##K-means Clustering
+## K-means Clustering
