@@ -1,9 +1,9 @@
-# DTI PREP
+## DTI PREP
 
-# DWI Convert
+## DWI Convert
 
-# BedPost X
+## BedPost X
 
-# Probabilistic Tractography
+## Probabilistic Tractography
 
-#K-means Clustering
+##K-means Clustering
