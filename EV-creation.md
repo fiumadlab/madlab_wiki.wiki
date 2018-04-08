@@ -55,7 +55,7 @@ for sub in subs:
 ```
 * In the planned analysis, the contrast of interest was *fixed before correct vs. incorrect conditional trials*, so the following code was required to address the "before" part:
 ```
-        # Convert dataframes into numpy arrays for trial type and correct/incorrect
+        #convert dataframes into numpy arrays 
         run1_trialtype = run1['TrialType'].values
         run1_correct = run1['Correct'].values
         run1_resp = run1['Resp'].values 
@@ -79,23 +79,23 @@ for sub in subs:
 
 * The next step is to isolate the precise trials that will comprise each EV file type. You can do this in a number of ways... here you will see the use of **np.where()**, which grabs the indices of the targeted trials.
 ```
-        run1_all_before_B_corr = np.where(((run1_trial_shift == 'B') 
-                                          & (run1_correct_shift == 1)) 
-                                          & (run1_trialtype != 'BL'))
-        run1_all_before_B_incorr = np.where(((run1_trial_shift == 'B') 
-                                            & (run1_correct_shift == 0)) 
-                                            & (run1_trialtype != 'BL'))
+        run1_all_b4_B_corr = np.where(((run1_trial_shift == 'B') 
+                                      & (run1_correct_shift == 1)) 
+                                      & (run1_trialtype != 'BL'))
+        run1_all_b4_B_incorr = np.where(((run1_trial_shift == 'B') 
+                                        & (run1_correct_shift == 0)) 
+                                        & (run1_trialtype != 'BL'))
         run1_all_remaining = np.where((run1_trial_shift != 'B') 
                                       & (run1_resp != 'NR') 
                                       | (run1_trialtype == 'BL'))
         run1_nonresponse = np.where((run1_resp == 'NR'))
          
-        run2_all_before_B_corr = np.where(((run2_trial_shift == 'B') 
-                                          & (run2_correct_shift == 1)) 
-                                          & (run2_trialtype != 'BL'))
-        run2_all_before_B_incorr = np.where(((run2_trial_shift == 'B') 
-                                            & (run2_correct_shift == 0))
-                                            & (run2_trialtype != 'BL'))
+        run2_all_b4_B_corr = np.where(((run2_trial_shift == 'B') 
+                                      & (run2_correct_shift == 1)) 
+                                      & (run2_trialtype != 'BL'))
+        run2_all_b4_B_incorr = np.where(((run2_trial_shift == 'B') 
+                                        & (run2_correct_shift == 0))
+                                        & (run2_trialtype != 'BL'))
         run2_all_remaining = np.where((run2_trial_shift != 'B') 
                                       & (run2_resp != 'NR') 
                                       | (run2_trialtype == 'BL'))
@@ -106,30 +106,32 @@ for sub in subs:
         run1_onsets = run1['StimOnset']
         run2_onsets = run2['StimOnset']
        
-        #obtain the onset time with indices from np.where(); don't forget the [0] because it returns a tuple
-        run1_all_before_B_corr_onsets = run1_onsets.values[run1_all_before_B_corr[0]] 
-        run1_all_before_B_incorr_onsets = run1_onsets.values[run1_all_before_B_incorr[0]]
+        #obtain the onset time with indices from np.where() 
+        #don't forget the [0] because it returns a tuple
+        run1_all_b4_B_corr_onsets = run1_onsets.values[run1_all_b4_B_corr[0]] 
+        run1_all_b4_B_incorr_onsets = run1_onsets.values[run1_all_b4_B_incorr[0]]
         run1_all_remaining_onsets = run1_onsets.values[run1_all_remaining[0]]
         run1_nonresponse_onsets = run1_onsets.values[run1_nonresponse[0]]
         
-        run2_all_before_B_corr_onsets = run2_onsets.values[run2_all_before_B_corr[0]] 
-        run2_all_before_B_incorr_onsets = run2_onsets.values[run2_all_before_B_incorr[0]]
+        run2_all_b4_B_corr_onsets = run2_onsets.values[run2_all_b4_B_corr[0]] 
+        run2_all_b4_B_incorr_onsets = run2_onsets.values[run2_all_b4_B_incorr[0]]
         run2_all_remaining_onsets = run2_onsets.values[run2_all_remaining[0]]
         run2_nonresponse_onsets = run2_onsets.values[run2_nonresponse[0]]
              
-        # Use v-stack to create a matrix containing *ALL* onsets, durations, and amplitudes in vertical columns 
+        #use v-stack to create matrix containing *ALL* onsets, 
+        # durations, and amplitudes in vertical columns 
         run1_mtrx = np.vstack((run1_onsets,
                                # Numpy array filled with 3's
                                np.ones(len(run1_onsets)) * 3.0,
                                # Numpy array filled with 1's
                                np.ones(len(run1_onsets)))).T
 
-        run1_all_before_B_corr_mtrx = np.vstack((run1_all_before_B_corr_onsets, 
-                                                 np.ones(len(run1_all_before_B_corr_onsets)) * 3.0,
-                                                 np.ones(len(run1_all_before_B_corr_onsets)))).T  
-        run1_all_before_B_incorr_mtrx = np.vstack((run1_all_before_B_incorr_onsets,
-                                                   np.ones(len(run1_all_before_B_incorr_onsets)) * 3.0,
-                                                   np.ones(len(run1_all_before_B_incorr_onsets)))).T
+        run1_all_b4_B_corr_mtrx = np.vstack((run1_all_b4_B_corr_onsets, 
+                                             np.ones(len(run1_all_b4_B_corr_onsets)) * 3.0,
+                                             np.ones(len(run1_all_b4_B_corr_onsets)))).T  
+        run1_all_b4_B_incorr_mtrx = np.vstack((run1_all_b4_B_incorr_onsets,
+                                               np.ones(len(run1_all_b4_B_incorr_onsets)) * 3.0,
+                                               np.ones(len(run1_all_b4_B_incorr_onsets)))).T
         run1_all_remaining_mtrx = np.vstack((run1_all_remaining_onsets,
                                              np.ones(len(run1_all_remaining_onsets)) * 3.0,
                                              np.ones(len(run1_all_remaining_onsets)))).T
@@ -140,12 +142,12 @@ for sub in subs:
         run2_mtrx = np.vstack((run2_onsets,
                                np.ones(len(run2_onsets)) * 3.0,
                                np.ones(len(run2_onsets)))).T 
-        run2_all_before_B_corr_mtrx = np.vstack((run2_all_before_B_corr_onsets, 
-                                                 np.ones(len(run2_all_before_B_corr_onsets)) * 3.0,
-                                                 np.ones(len(run2_all_before_B_corr_onsets)))).T  
-        run2_all_before_B_incorr_mtrx = np.vstack((run2_all_before_B_incorr_onsets,
-                                                   np.ones(len(run2_all_before_B_incorr_onsets)) * 3.0,
-                                                   np.ones(len(run2_all_before_B_incorr_onsets)))).T
+        run2_all_b4_B_corr_mtrx = np.vstack((run2_all_before_B_corr_onsets, 
+                                             np.ones(len(run2_all_b4_B_corr_onsets)) * 3.0,
+                                             np.ones(len(run2_all_b4_B_corr_onsets)))).T  
+        run2_all_b4_B_incorr_mtrx = np.vstack((run2_all_b4_B_incorr_onsets,
+                                               np.ones(len(run2_all_b4_B_incorr_onsets)) * 3.0,
+                                               np.ones(len(run2_all_b4_B_incorr_onsets)))).T
         run2_all_remaining_mtrx = np.vstack((run2_all_remaining_onsets,
                                              np.ones(len(run2_all_remaining_onsets)) * 3.0,
                                              np.ones(len(run2_all_remaining_onsets)))).T
