@@ -85,9 +85,9 @@ for sub in subs:
         r1_all_b4_B_incorr = np.where(((r1_trial_shift == 'B') 
                                       & (r1_correct_shift == 0)) 
                                       & (r1_trialtype != 'BL'))
-        r1_all_remaining = np.where((r1_trial_shift != 'B') 
-                                    & (r1_resp != 'NR') 
-                                    | (r1_trialtype == 'BL'))
+        r1_all_remain = np.where((r1_trial_shift != 'B') 
+                                 & (r1_resp != 'NR') 
+                                 | (r1_trialtype == 'BL'))
         r1_nonresponse = np.where((r1_resp == 'NR'))
          
         r2_all_b4_B_corr = np.where(((r2_trial_shift == 'B') 
@@ -96,9 +96,9 @@ for sub in subs:
         r2_all_b4_B_incorr = np.where(((r2_trial_shift == 'B') 
                                       & (r2_correct_shift == 0))
                                       & (r2_trialtype != 'BL'))
-        r2_all_remaining = np.where((r2_trial_shift != 'B') 
-                                    & (r2_resp != 'NR') 
-                                    | (r2_trialtype == 'BL'))
+        r2_all_remain = np.where((r2_trial_shift != 'B') 
+                                 & (r2_resp != 'NR') 
+                                 | (r2_trialtype == 'BL'))
         r2_nonresponse = np.where((r2_resp == 'NR'))
 ```
 * The EV files are a 2-D matrix of (n,3) -- three columns of (1) onset time, (2) duration, and (3) amplitude
@@ -110,12 +110,12 @@ for sub in subs:
         #don't forget the [0] because it returns a tuple
         r1_b4_B_corr_onsets = r1_onsets.values[r1_all_b4_B_corr[0]] 
         r1_b4_B_incorr_onsets = r1_onsets.values[r1_all_b4_B_incorr[0]]
-        r1_remaining_onsets = r1_onsets.values[r1_all_remaining[0]]
+        r1_remain_onsets = r1_onsets.values[r1_all_remain[0]]
         r1_nonresponse_onsets = r1_onsets.values[r1_nonresponse[0]]
         
         r2_b4_B_corr_onsets = r2_onsets.values[r2_all_b4_B_corr[0]] 
         r2_b4_B_incorr_onsets = r2_onsets.values[r2_all_b4_B_incorr[0]]
-        r2_remaining_onsets = r2_onsets.values[r2_all_remaining[0]]
+        r2_remain_onsets = r2_onsets.values[r2_all_remain[0]]
         r2_nonresponse_onsets = r2_onsets.values[r2_nonresponse[0]]
              
         #use v-stack to create matrix containing *ALL* onsets, 
@@ -132,9 +132,9 @@ for sub in subs:
         r1_b4_B_incorr_mtrx = np.vstack((run1_b4_B_incorr_onsets,
                                        np.ones(len(r1_b4_B_incorr_onsets))*3.0,
                                        np.ones(len(r1_b4_B_incorr_onsets)))).T
-        r1_all_remaining_mtrx = np.vstack((r1_all_remaining_onsets,
-                                         np.ones(len(r1_all_remaining_onsets))*3.0,
-                                         np.ones(len(r1_all_remaining_onsets)))).T
+        r1_all_remain_mtrx = np.vstack((r1_all_remain_onsets,
+                                      np.ones(len(r1_all_remain_onsets))*3.0,
+                                      np.ones(len(r1_all_remain_onsets)))).T
         r1_nonresponse_mtrx = np.vstack((r1_nonresponse_onsets,
                                        np.ones(len(r1_nonresponse_onsets))*3.0,
                                        np.ones(len(r1_nonresponse_onsets)))).T
@@ -148,9 +148,9 @@ for sub in subs:
         r2_b4_B_incorr_mtrx = np.vstack((r2_b4_B_incorr_onsets,
                                        np.ones(len(r2_b4_B_incorr_onsets))*3.0,
                                        np.ones(len(r2_b4_B_incorr_onsets)))).T
-        r2_all_remaining_mtrx = np.vstack((r2_all_remaining_onsets,
-                                         np.ones(len(r2_all_remaining_onsets))*3.0,
-                                         np.ones(len(r2_all_remaining_onsets)))).T
+        r2_all_remain_mtrx = np.vstack((r2_all_remain_onsets,
+                                      np.ones(len(r2_all_remain_onsets))*3.0,
+                                      np.ones(len(r2_all_remain_onsets)))).T
         r2_nonresponse_mtrx = np.vstack((r2_nonresponse_onsets,
                                        np.ones(len(r2_nonresponse_onsets))*3.0,
                                        np.ones(len(r2_nonresponse_onsets)))).T
@@ -179,8 +179,8 @@ for sub in subs:
         
         # All-remaining ONLY
         np.savetxt(sub_dir + '/MRthesis/' + 'model3_drop3/' + 'EVs/' + 
-                   'r{0}_all_remaining.txt'.format(i * 2 + 1), 
-                   r1_all_remaining_mtrx, delimiter='\t', fmt='%.4f')
+                   'r{0}_all_remain.txt'.format(i * 2 + 1), 
+                   r1_all_remain_mtrx, delimiter='\t', fmt='%.4f')
                    
         # Nonresponse ONLY
         np.savetxt(sub_dir + '/MRthesis/' + 'model3_drop3/' + 'EVs/' + 
@@ -198,8 +198,8 @@ for sub in subs:
                    'r{0}_before_B_incorr.txt'.format(i * 2 + 2), 
                    r2_before_B_incorr_mtrx, delimiter='\t', fmt='%.4f')
         np.savetxt(sub_dir + '/MRthesis/' + 'model3_drop3/' + 'EVs/' + 
-                   'r{0}_all_remaining.txt'.format(i * 2 + 2), 
-                   r2_all_remaining_mtrx, delimiter='\t', fmt='%.4f')
+                   'r{0}_all_remain.txt'.format(i * 2 + 2), 
+                   r2_all_remain_mtrx, delimiter='\t', fmt='%.4f')
         np.savetxt(sub_dir + '/MRthesis/' + 'model3_drop3/' + 'EVs/' + 
                    'r{0}_nonresponse.txt'.format(i * 2 + 2), 
                    r2_nonresponse_mtrx, delimiter='\t', fmt='%.4f')
