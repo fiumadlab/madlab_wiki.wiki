@@ -12,6 +12,7 @@ Welcome to the Memory and Development (MaD) Lab  at Florida International Univer
 * [Freesurfer Recon_All, Quality Assurance, and Resubmission](https://github.com/madlab-fiu/madlab_resources/wiki/Freesurfer-Recon_all-Quality-Assurance-and-Resubmission)
 * [Preprocessing](https://github.com/madlab-fiu/madlab_resources/wiki/Preprocessing)
 * [Normalization](https://github.com/madlab-fiu/madlab_resources/wiki/Normalization) To Be Completed
+* [Creation of EV Files](https://github.com/madlab-fiu/madlab_resources/wiki/EV-creation)
 * [First Level Analysis](https://github.com/madlab-fiu/madlab_resources/wiki/First-Level-Analysis) To Be Completed
 * [Second Level Analysis](https://github.com/madlab-fiu/madlab_resources/wiki/Second-Level-Analysis) To Be Completed
 * [Group Level Analysis](https://github.com/madlab-fiu/madlab_resources/wiki/Group-Level-Analysis) To Be Completed
