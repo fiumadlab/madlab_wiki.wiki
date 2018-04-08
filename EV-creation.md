@@ -204,3 +204,8 @@ for sub in subs:
                    'r{0}_nonresponse.txt'.format(i * 2 + 2), 
                    r2_nonresponse_mtrx, delimiter='\t', fmt='%.4f')
 ```
+### Review the output EV files 
+* Go the the output directory and open one of each type of EV file you have created.
+* Compare the output files to the original behavioral files to ensure that you grabbed the intended trials. **This is the most likely point of error in your analysis**
+
+ 
