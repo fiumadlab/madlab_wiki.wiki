@@ -63,13 +63,13 @@ for sub in subs:
         run2_correct = run2['Correct'].values
         run2_resp = run2['Resp'].values
         
-        # Shift the TrialType column up by 1 and insert dummy element into the first index
+        # Shift TrialType column by 1 & insert dummy element into first index
         run1_trial_shift = run1_trialtype[1:] 
         run1_trial_shift = np.insert(run1_trial_shift, -1, -1)
         run2_trial_shift = run2_trialtype[1:]
         run2_trial_shift = np.insert(run2_trial_shift, -1, -1)
 
-        # Shift the Correct column up by 1 and insert dummy element into the first index
+        # Shift Correct column up by 1 & insert dummy element into first index
         run1_correct_shift = run1_correct[1:]
         run1_correct_shift = np.insert(run1_correct_shift, -1, -1)
         run2_correct_shift = run2_correct[1:]
