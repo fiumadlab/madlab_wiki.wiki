@@ -79,18 +79,26 @@ for sub in subs:
 
 * The next step is to isolate the precise trials that will comprise each EV file type. You can do this in a number of ways... here you will see the use of **np.where()**, which grabs the indices of the targeted trials.
 ```
-        run1_all_before_B_corr = np.where(((run1_trial_shift == 'B') & (run1_correct_shift == 1)) 
+        run1_all_before_B_corr = np.where(((run1_trial_shift == 'B') 
+                                          & (run1_correct_shift == 1)) 
                                           & (run1_trialtype != 'BL'))
-        run1_all_before_B_incorr = np.where(((run1_trial_shift == 'B') & (run1_correct_shift == 0)) 
+        run1_all_before_B_incorr = np.where(((run1_trial_shift == 'B') 
+                                            & (run1_correct_shift == 0)) 
                                             & (run1_trialtype != 'BL'))
-        run1_all_remaining = np.where((run1_trial_shift != 'B') & (run1_resp != 'NR') | (run1_trialtype == 'BL'))
+        run1_all_remaining = np.where((run1_trial_shift != 'B') 
+                                      & (run1_resp != 'NR') 
+                                      | (run1_trialtype == 'BL'))
         run1_nonresponse = np.where((run1_resp == 'NR'))
          
-        run2_all_before_B_corr = np.where(((run2_trial_shift == 'B') & (run2_correct_shift == 1)) 
+        run2_all_before_B_corr = np.where(((run2_trial_shift == 'B') 
+                                          & (run2_correct_shift == 1)) 
                                           & (run2_trialtype != 'BL'))
-        run2_all_before_B_incorr = np.where(((run2_trial_shift == 'B') & (run2_correct_shift == 0))
+        run2_all_before_B_incorr = np.where(((run2_trial_shift == 'B') 
+                                            & (run2_correct_shift == 0))
                                             & (run2_trialtype != 'BL'))
-        run2_all_remaining = np.where((run2_trial_shift != 'B') & (run2_resp != 'NR') | (run2_trialtype == 'BL'))
+        run2_all_remaining = np.where((run2_trial_shift != 'B') 
+                                      & (run2_resp != 'NR') 
+                                      | (run2_trialtype == 'BL'))
         run2_nonresponse = np.where((run2_resp == 'NR'))
 ```
 * The EV files are a 2-D matrix of (n,3) -- three columns of (1) onset time, (2) duration, and (3) amplitude
