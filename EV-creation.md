@@ -127,33 +127,33 @@ for sub in subs:
                              np.ones(len(r1_onsets)))).T
 
         r1_b4_B_corr_mtrx = np.vstack((r1_b4_B_corr_onsets, 
-                                       np.ones(len(r1_b4_B_corr_onsets)) * 3.0,
-                                       np.ones(len(r1_b4_B_corr_onsets)))).T  
+                                     np.ones(len(r1_b4_B_corr_onsets))*3.0,
+                                     np.ones(len(r1_b4_B_corr_onsets)))).T  
         r1_b4_B_incorr_mtrx = np.vstack((run1_b4_B_incorr_onsets,
-                                         np.ones(len(r1_b4_B_incorr_onsets)) * 3.0,
-                                         np.ones(len(r1_b4_B_incorr_onsets)))).T
+                                       np.ones(len(r1_b4_B_incorr_onsets))*3.0,
+                                       np.ones(len(r1_b4_B_incorr_onsets)))).T
         r1_all_remaining_mtrx = np.vstack((r1_all_remaining_onsets,
-                                           np.ones(len(r1_all_remaining_onsets)) * 3.0,
-                                           np.ones(len(r1_all_remaining_onsets)))).T
+                                         np.ones(len(r1_all_remaining_onsets))*3.0,
+                                         np.ones(len(r1_all_remaining_onsets)))).T
         r1_nonresponse_mtrx = np.vstack((r1_nonresponse_onsets,
-                                         np.ones(len(r1_nonresponse_onsets)) * 3.0,
-                                         np.ones(len(r1_nonresponse_onsets)))).T
+                                       np.ones(len(r1_nonresponse_onsets))*3.0,
+                                       np.ones(len(r1_nonresponse_onsets)))).T
                      
         r2_mtrx = np.vstack((r2_onsets,
-                             np.ones(len(r2_onsets)) * 3.0,
-                             np.ones(len(r2_onsets)))).T 
+                           np.ones(len(r2_onsets))*3.0,
+                           np.ones(len(r2_onsets)))).T 
         r2_b4_B_corr_mtrx = np.vstack((r2_before_B_corr_onsets, 
-                                       np.ones(len(r2_b4_B_corr_onsets)) * 3.0,
-                                       np.ones(len(r2_b4_B_corr_onsets)))).T  
+                                     np.ones(len(r2_b4_B_corr_onsets))*3.0,
+                                     np.ones(len(r2_b4_B_corr_onsets)))).T  
         r2_b4_B_incorr_mtrx = np.vstack((r2_b4_B_incorr_onsets,
-                                         np.ones(len(r2_b4_B_incorr_onsets)) * 3.0,
-                                         np.ones(len(r2_b4_B_incorr_onsets)))).T
+                                       np.ones(len(r2_b4_B_incorr_onsets))*3.0,
+                                       np.ones(len(r2_b4_B_incorr_onsets)))).T
         r2_all_remaining_mtrx = np.vstack((r2_all_remaining_onsets,
-                                           np.ones(len(r2_all_remaining_onsets)) * 3.0,
-                                           np.ones(len(r2_all_remaining_onsets)))).T
+                                         np.ones(len(r2_all_remaining_onsets))*3.0,
+                                         np.ones(len(r2_all_remaining_onsets)))).T
         r2_nonresponse_mtrx = np.vstack((r2_nonresponse_onsets,
-                                         np.ones(len(r2_nonresponse_onsets)) * 3.0,
-                                         np.ones(len(r2_nonresponse_onsets)))).T
+                                       np.ones(len(r2_nonresponse_onsets))*3.0,
+                                       np.ones(len(r2_nonresponse_onsets)))).T
 ```
 * Now you only need to create a new directory and save the EV files you have created:
 ```
