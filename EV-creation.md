@@ -164,8 +164,8 @@ for sub in subs:
 
         # Run 1 matrix    
         np.savetxt(sub_dir + '/MRthesis/' + 'model3_drop3/' + 'EVs/' + 
-                   'run{0}.txt'.format(i * 2 + 1), 
-                   run1_mtrx, delimiter='\t', fmt='%.4f')
+                   'r{0}.txt'.format(i * 2 + 1), 
+                   r1_mtrx, delimiter='\t', fmt='%.4f')
 
         # A before CORRECT B ONLY
         np.savetxt(sub_dir + '/MRthesis/' + 'model3_drop3/' + 'EVs/' + 
