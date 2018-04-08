@@ -17,7 +17,7 @@ Welcome to the Memory and Development (MaD) Lab  at Florida International Univer
 * [Group Level Analysis](https://github.com/madlab-fiu/madlab_resources/wiki/Group-Level-Analysis) To Be Completed
 * [DWI](https://github.com/madlab-fiu/madlab_wiki/wiki/DWI) To Be Completed
 ### Additional Data Analyses
-* [Creating ROI Masks in AFNI](https://github.com/madlab-fiu/madlab_resources/wiki/roi_masks)
+* [Creating Binarized ROI Files in AFNI](https://github.com/madlab-fiu/madlab_resources/wiki/roi_masks)
 ### Useful Information
 * [LSF Scheduler, Jobs, and Queues](https://github.com/madlab-fiu/madlab_resources/wiki/LSF-Scheduler-Jobs-and-Queues)
 * [Open Remote Jupyter Notebook](https://github.com/madlab-fiu/madlab_resources/wiki/Open-Remote-Jupyter-Notebook)
