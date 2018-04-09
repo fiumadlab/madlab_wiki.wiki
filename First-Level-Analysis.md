@@ -541,3 +541,7 @@ subjs = ['WMAZE_001', 'WMAZE_002', 'WMAZE_004', 'WMAZE_005', 'WMAZE_006',
          'WMAZE_017', 'WMAZE_018', 'WMAZE_019', 'WMAZE_020', 'WMAZE_021', 
          'WMAZE_022', 'WMAZE_023', 'WMAZE_024', 'WMAZE_026', 'WMAZE_027']
 ```
+* Define your work and output directories:
+```
+workdir = '/home/data/madlab/scripts/wmaze/fixed_before_conditional/model3/status/lvl1'
+outdir = '/home/data/madlab/data/mri/wmaze/frstlvl/fixed_before_conditional/model3_drop3'
