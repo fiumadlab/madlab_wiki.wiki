@@ -209,6 +209,7 @@ for sub in subs:
 * Compare the EV files' onset times to the original behavioral files to ensure that you grabbed the intended trials. **This is the most likely point of error in your analyses, so take the extra time to double-check**
 
 ## Final Notes
-### Each script to produce EV files will need to be customized to the precise analysis you wish to conduct. Each of the EV files will represent a regressors for the general linear model in the Level 1 script.
+* Each script to produce EV files will need to be customized to the precise analysis you wish to conduct. 
+* Each of the EV files will represent a regressors for the general linear model in the Level 1 script.
 
  
