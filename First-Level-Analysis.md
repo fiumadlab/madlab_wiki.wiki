@@ -278,7 +278,9 @@ def firstlevel_wf(subject_id,
     frstlvl_wf.connect(subject_info, 'output', getsubs, 'info')
     frstlvl_wf.connect(getcontrasts, 'contrasts', getsubs, 'cons')
 ```
-* Create a datasource node to get the task_mri and motion-noise files:
+* Create a datasource node to get the task_mri and motion-noise files.
+* In this node, you need to make sure that the file paths are correct for your data
+  - The base directory should be the path until the task_mri_files and motion_noise_files split from one another.
 ```
     datasource = Node(DataGrabber(infields = ['subject_id'], 
                                   outfields = info.keys()), 
@@ -290,9 +292,50 @@ def firstlevel_wf(subject_id,
     datasource.inputs.field_template = dict(task_mri_files = '%s/func/'
                                             'smoothed_fullspectrum/' +
                                             '_maskfunc2*/*%s*.nii.gz',
-                                            motion_noise_files = '%s/noise/%s*.txt')
+                                            motion_noise_files = '%s/noise' +
+                                                                 '/%s*.txt')
     datasource.inputs.template_args = info
     datasource.inputs.sort_filelist = True
     datasource.inputs.ignore_exception = False
     datasource.inputs.raise_on_empty = True
+```
+* Function node to modify the motion and noise files to be single regressors
+```
+    motionnoise = Node(Function(input_names = ['subjinfo', 'files'],
+                                output_names = ['subjinfo'],
+                                function = motion_noise),
+                       name = 'motionnoise')
+    motionnoise.inputs.ignore_exception = False
+    frstlvl_wf.connect(subject_info, 'output', motionnoise, 'subjinfo')
+    frstlvl_wf.connect(datasource, 'motion_noise_files', motionnoise, 'files')
+```
+* Makes a model specification compatible with spm/fsl designers
+  - Requires subject_info to be received in the form of a Bunch of a list of Bunch
+```    
+    specify_model = Node(SpecifyModel(), 
+                         name = 'specify_model')
+    specify_model.inputs.high_pass_filter_cutoff = -1.0
+    specify_model.inputs.ignore_exception = False
+    specify_model.inputs.input_units = 'secs'
+    specify_model.inputs.time_repetition = 2.0
+    frstlvl_wf.connect(datasource, 'task_mri_files', specify_model, 'functional_runs') 
+    frstlvl_wf.connect(motionnoise, 'subjinfo', specify_model, 'subject_info')
+```
+* Basic interface class generates identity mappings
+```
+    modelfit_inputspec = Node(IdentityInterface(fields = ['session_info', 
+                                                          'interscan_interval', 
+                                                          'contrasts',
+                                                          'film_threshold', 
+                                                          'functional_data', 'bases',
+                                                          'model_serial_correlations'], 
+                                                mandatory_inputs = True),
+                              name = 'modelfit_inputspec')
+    modelfit_inputspec.inputs.bases = {'dgamma':{'derivs': False}}
+    modelfit_inputspec.inputs.film_threshold = 0.0
+    modelfit_inputspec.inputs.interscan_interval = 2.0
+    modelfit_inputspec.inputs.model_serial_correlations = True
+    frstlvl_wf.connect(datasource, 'task_mri_files', modelfit_inputspec, 'functional_data')
+    frstlvl_wf.connect(getcontrasts, 'contrasts', modelfit_inputspec, 'contrasts')
+    frstlvl_wf.connect(specify_model, 'session_info', modelfit_inputspec, 'session_info')
 ```
