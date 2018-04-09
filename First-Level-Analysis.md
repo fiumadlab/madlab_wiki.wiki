@@ -265,7 +265,8 @@ def firstlevel_wf(subject_id,
                         name = 'getcontrasts')
     getcontrasts.inputs.ignore_exception = False
     getcontrasts.inputs.subject_id = subject_id
-    frstlvl_wf.connect(subject_info, 'output', getcontrasts, 'info')
+    frstlvl_wf.connect(subject_info, 'output', 
+                       getcontrasts, 'info')
 ```
 * Create a function node to substitute names of folders and files created during pipeline by calling **get_subs()**:
 ```
@@ -275,8 +276,10 @@ def firstlevel_wf(subject_id,
                    name = 'getsubs')
     getsubs.inputs.ignore_exception = False
     getsubs.inputs.subject_id = subject_id
-    frstlvl_wf.connect(subject_info, 'output', getsubs, 'info')
-    frstlvl_wf.connect(getcontrasts, 'contrasts', getsubs, 'cons')
+    frstlvl_wf.connect(subject_info, 'output', 
+                       getsubs, 'info')
+    frstlvl_wf.connect(getcontrasts, 'contrasts', 
+                       getsubs, 'cons')
 ```
 * Create a datasource node to get the task_mri and motion-noise files.
 * In this node, you need to make sure that the file paths are correct for your data
@@ -306,8 +309,10 @@ def firstlevel_wf(subject_id,
                                 function = motion_noise),
                        name = 'motionnoise')
     motionnoise.inputs.ignore_exception = False
-    frstlvl_wf.connect(subject_info, 'output', motionnoise, 'subjinfo')
-    frstlvl_wf.connect(datasource, 'motion_noise_files', motionnoise, 'files')
+    frstlvl_wf.connect(subject_info, 'output', 
+                       motionnoise, 'subjinfo')
+    frstlvl_wf.connect(datasource, 'motion_noise_files', 
+                       motionnoise, 'files')
 ```
 * Makes a model specification compatible with spm/fsl designers
   - Requires subject_info to be received in the form of a Bunch of a list of Bunch
@@ -318,8 +323,10 @@ def firstlevel_wf(subject_id,
     specify_model.inputs.ignore_exception = False
     specify_model.inputs.input_units = 'secs'
     specify_model.inputs.time_repetition = 2.0
-    frstlvl_wf.connect(datasource, 'task_mri_files', specify_model, 'functional_runs') 
-    frstlvl_wf.connect(motionnoise, 'subjinfo', specify_model, 'subject_info')
+    frstlvl_wf.connect(datasource, 'task_mri_files', 
+                       specify_model, 'functional_runs') 
+    frstlvl_wf.connect(motionnoise, 'subjinfo', 
+                       specify_model, 'subject_info')
 ```
 * Basic interface class generates identity mappings
 ```
@@ -335,7 +342,10 @@ def firstlevel_wf(subject_id,
     modelfit_inputspec.inputs.film_threshold = 0.0
     modelfit_inputspec.inputs.interscan_interval = 2.0
     modelfit_inputspec.inputs.model_serial_correlations = True
-    frstlvl_wf.connect(datasource, 'task_mri_files', modelfit_inputspec, 'functional_data')
-    frstlvl_wf.connect(getcontrasts, 'contrasts', modelfit_inputspec, 'contrasts')
-    frstlvl_wf.connect(specify_model, 'session_info', modelfit_inputspec, 'session_info')
+    frstlvl_wf.connect(datasource, 'task_mri_files', 
+                       modelfit_inputspec, 'functional_data')
+    frstlvl_wf.connect(getcontrasts, 'contrasts', 
+                       modelfit_inputspec, 'contrasts')
+    frstlvl_wf.connect(specify_model, 'session_info', 
+                       modelfit_inputspec, 'session_info')
 ```
