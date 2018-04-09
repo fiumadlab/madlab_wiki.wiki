@@ -107,7 +107,7 @@ for sub in subs:
         r2_onsets = run2['StimOnset']
        
         #obtain the onset time with indices from np.where() 
-        #don't forget the [0] because it returns a tuple
+        #don't forget the [0] because np.where() returns a tuple
         r1_b4_B_corr_onsets = r1_onsets.values[r1_all_b4_B_corr[0]] 
         r1_b4_B_incorr_onsets = r1_onsets.values[r1_all_b4_B_incorr[0]]
         r1_remain_onsets = r1_onsets.values[r1_all_remain[0]]
