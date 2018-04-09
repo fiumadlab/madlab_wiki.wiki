@@ -366,3 +366,41 @@ def firstlevel_wf(subject_id,
                        level1_design, 'bases')
     frstlvl_wf.connect(modelfit_inputspec, 'model_serial_corr', 
                        level1_design, 'model_serial_correlations')
+```
+* Create a MapNode to generate a model for each run
+```
+    generate_model = MapNode(FEATModel(),
+                             iterfield = ['fsf_file', 'ev_files'],
+                             name = 'generate_model') 
+    generate_model.inputs.environ = {'FSLOUTPUTTYPE': 'NIFTI_GZ'}
+    generate_model.inputs.ignore_exception = False
+    generate_model.inputs.output_type = 'NIFTI_GZ'
+    generate_model.inputs.terminal_output = 'stream'
+    frstlvl_wf.connect(level1_design, 'fsf_files', 
+                       generate_model, 'fsf_file')
+    frstlvl_wf.connect(level1_design, 'ev_files', 
+                       generate_model, 'ev_files')
+```
+* Create a MapNode to estimate the model using FILMGLS and fit a design matrix to a voxel timeseries
+```
+    estimate_model = MapNode(FILMGLS(),
+                             iterfield = ['design_file', 
+                                          'in_file', 'tcon_file'],
+                             name = 'estimate_model')
+    estimate_model.inputs.environ = {'FSLOUTPUTTYPE': 'NIFTI_GZ'}
+    estimate_model.inputs.ignore_exception = False
+    estimate_model.inputs.mask_size = 5
+    estimate_model.inputs.output_type = 'NIFTI_GZ'
+    estimate_model.inputs.results_dir = 'results'
+    estimate_model.inputs.smooth_autocorr = True
+    estimate_model.inputs.terminal_output = 'stream'
+    frstlvl_wf.connect(modelfit_inputspec, 'film_threshold', 
+                       estimate_model, 'threshold')
+    frstlvl_wf.connect(modelfit_inputspec, 'functional_data', 
+                       estimate_model, 'in_file')
+    frstlvl_wf.connect(generate_model, 'design_file', 
+                       estimate_model, 'design_file')
+    frstlvl_wf.connect(generate_model, 'con_file', 
+                       estimate_model, 'tcon_file')
+```
+  
