@@ -235,7 +235,8 @@ def motion_noise(subjinfo, files):
 ```
 pop_lambda = lambda x : x[0]
 ```
-* You are finally ready to begin making changes to the Nipype pipeline script itself. 
+## You are finally ready to begin making changes to the Nipype pipeline script itself. 
+* The pipeline is formatted itself as a function -- which will be called later in this script.
 * The first thing to do is to give the workflow a proper name (e.g. _wmaze_frstlvl_wf_):
 ```
 def firstlevel_wf(subject_id,
@@ -458,4 +459,85 @@ def firstlevel_wf(subject_id,
                        modelfit_outputspec, 'dof_file')
     frstlvl_wf.connect(estimate_model, 'sigmasquareds', 
                        modelfit_outputspec, 'sigmasquareds')
+```
+* Finally, you'll create a Datasink() Mapnode to sink your data to specific locations:
+```
+    sinkd = MapNode(DataSink(),
+                    iterfield = ['substitutions', 'modelfit.contrasts.@copes', 
+                                 'modelfit.contrasts.@varcopes',
+                                 'modelfit.estimates', 'modelfit.contrasts.@zstats'],
+                    name = 'sinkd')
+    sinkd.inputs.base_directory = sink_directory 
+    sinkd.inputs.container = subject_id
+    frstlvl_wf.connect(getsubs, 'subs', 
+                       sinkd, 'substitutions')
+    frstlvl_wf.connect(modelfit_outputspec, 'parameter_estimates', 
+                       sinkd, 'modelfit.estimates')
+    frstlvl_wf.connect(modelfit_outputspec, 'sigmasquareds', 
+                       sinkd, 'modelfit.estimates.@sigsq')
+    frstlvl_wf.connect(modelfit_outputspec, 'dof_file', 
+                       sinkd, 'modelfit.dofs')
+    frstlvl_wf.connect(modelfit_outputspec, 'copes', 
+                       sinkd, 'modelfit.contrasts.@copes')
+    frstlvl_wf.connect(modelfit_outputspec, 'varcopes', 
+                       sinkd, 'modelfit.contrasts.@varcopes')
+    frstlvl_wf.connect(modelfit_outputspec, 'zstats', 
+                       sinkd, 'modelfit.contrasts.@zstats')
+    frstlvl_wf.connect(modelfit_outputspec, 'design_image', 
+                       sinkd, 'modelfit.design')
+    frstlvl_wf.connect(modelfit_outputspec, 'design_cov', 
+                       sinkd, 'modelfit.design.@cov')
+    frstlvl_wf.connect(modelfit_outputspec, 'design_file', 
+                       sinkd, 'modelfit.design.@matrix')
+    frstlvl_wf.connect(modelfit_outputspec, 'pfiles', 
+                       sinkd, 'modelfit.contrasts.@pstats')
+
+    return frstlvl_wf
+```
+* Above you will notice `return frstlvl_wf` -- this is the closure of the pipeline function.
+
+## The following code uses the above function, as well as information from the SUBMIT script to execute the pipeline.
+* You may wish to change the `crashdump_dir`
+```
+def create_frstlvl_workflow(args, name = 'wmaze_MR_frstlvl'):
+    kwargs = dict(subject_id = args.subject_id,
+                  sink_directory = os.path.abspath(args.out_dir),
+                  name = name)
+    frstlvl_workflow = firstlevel_wf(**kwargs)
+    return frstlvl_workflow
+
+if __name__ == "__main__":
+    from argparse import ArgumentParser
+    parser = ArgumentParser(description = __doc__)
+    parser.add_argument("-s", "--subject_id", dest = "subject_id",
+                        help = "Current subject id", required = True)
+    parser.add_argument("-o", "--output_dir", dest = "out_dir",
+                        help = "Output directory base")
+    parser.add_argument("-w", "--work_dir", dest = "work_dir",
+                        help = "Working directory base")
+    args = parser.parse_args()
+
+    wf = create_frstlvl_workflow(args)
+
+    if args.work_dir:
+        work_dir = os.path.abspath(args.work_dir)   
+    else:
+        work_dir = os.getcwd()
+
+    wf.config['execution']['crashdump_dir'] = '/scratch/madlab/crash/'
+    wf.base_dir = work_dir + '/' + args.subject_id
+    wf.run(plugin = 'LSF', plugin_args = {'bsub_args': '-q PQ_madlab'})
+```
+
+# Editing the Submit Script
+
+### Before you are ready to execute your first level analysis, you must first edit `lvl1_submit.py`:
+* First, make sure you see `#!/usr/bin/env python` as the first line of code in the script.
+* Next you'll need to `import os`
+* Create an array for the subject IDs:
+```
+subjs = ['WMAZE_001', 'WMAZE_002', 'WMAZE_004', 'WMAZE_005', 'WMAZE_006',  
+         'WMAZE_007', 'WMAZE_008', 'WMAZE_009', 'WMAZE_010', 'WMAZE_012', 
+         'WMAZE_017', 'WMAZE_018', 'WMAZE_019', 'WMAZE_020', 'WMAZE_021', 
+         'WMAZE_022', 'WMAZE_023', 'WMAZE_024', 'WMAZE_026', 'WMAZE_027']
 ```
