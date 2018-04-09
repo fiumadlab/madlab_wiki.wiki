@@ -566,5 +566,20 @@ for i, sid in enumerate(subs):
 ```
     outcmd = 'bsub -J atm-wmaze_lvl1_model3-{0} -q PQ_madlab 
              -e /scratch/madlab/crash/model3/lvl1_model3_err_{0} 
-             -o /scratch/madlab/crash/model3/lvl1_model3_out_{0} < {1}'.format(sid, 
-                                                                               script_file)
+             -o /scratch/madlab/crash/model3/lvl1_model3_out_{0} 
+             < {1}'.format(sid, script_file)
+```
+* Execution of the submission command
+```
+    os.system(outcmd)
+    continue
+```
+
+# Submitting the Job: Terminal Command
+### You are finally ready for the actual submission of the jobs to the LSF scheduler!
+* Make sure you are in the directory of the lvl1 file and its submission script.
+* Ensure you are in the appropriate environment.
+* Type `python wmaze_lvl1_submit.py`
+
+# Monitoring & Debugging
+### So you finally submitted that level 1 analysis and you think you're done, eh? Nope... if it seemingly works the first time, _be suspicious_.
