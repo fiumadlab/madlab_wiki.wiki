@@ -582,4 +582,8 @@ for i, sid in enumerate(subs):
 * Type `python wmaze_lvl1_submit.py`
 
 # Monitoring & Debugging
-### So you finally submitted that level 1 analysis and you think you're done, eh? Nope... if it seemingly works the first time, _be suspicious_.
+### So you finally submitted that level 1 analysis and you think you're done, eh? Nope... if it seemingly works the first time, _be suspicious_. Fortunately, there are numerous ways to track the progress of your submitted jobs and debug as the need arises.
+* **Step 1**: Navigate to the location of your output and error files: `/scratch/madlab/crash/model3/` and open both.
+  - Output file: shows you the progress of the specific subject's job; can also provide information about problems with the pipeline.
+  - Error file: displays possible errors like syntax or input/output problems.
+
