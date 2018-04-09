@@ -536,12 +536,35 @@ if __name__ == "__main__":
 * Next you'll need to `import os`
 * Create an array for the subject IDs:
 ```
-subjs = ['WMAZE_001', 'WMAZE_002', 'WMAZE_004', 'WMAZE_005', 'WMAZE_006',  
+subs = ['WMAZE_001', 'WMAZE_002', 'WMAZE_004', 'WMAZE_005', 'WMAZE_006',  
          'WMAZE_007', 'WMAZE_008', 'WMAZE_009', 'WMAZE_010', 'WMAZE_012', 
          'WMAZE_017', 'WMAZE_018', 'WMAZE_019', 'WMAZE_020', 'WMAZE_021', 
          'WMAZE_022', 'WMAZE_023', 'WMAZE_024', 'WMAZE_026', 'WMAZE_027']
 ```
 * Define your work and output directories:
 ```
-workdir = '/home/data/madlab/scripts/wmaze/fixed_before_conditional/model3/status/lvl1'
-outdir = '/home/data/madlab/data/mri/wmaze/frstlvl/fixed_before_conditional/model3_drop3'
+workdir = '/home/data/madlab/scripts/wmaze/model3/status/lvl1'
+outdir = '/home/data/madlab/data/mri/wmaze/frstlvl/model3'
+```
+* Flexible command to execute the level 1 script with the kwarg flags and respective information using python 
+```
+for i, sid in enumerate(subs):
+    convertcmd = ' '.join(['python', 
+                           '/home/data/madlab/scripts/wmaze/model3/wmaze_lvl1.py', 
+                           '-s', sid, '-o', outdir, '-w', workdir])
+```
+* Creates the shell file for each subject
+```
+    script_file = 'wmaze_lvl1-{0}.sh'.format(sid)
+```
+* Creates and opens the shell script file
+``` 
+    with open(script_file, 'wt') as fp:
+        fp.writelines(['#!/bin/bash\n', convertcmd])
+```
+* Submission statement of the shell file to the scheduler
+```
+    outcmd = 'bsub -J atm-wmaze_lvl1_model3-{0} -q PQ_madlab 
+             -e /scratch/madlab/crash/model3/lvl1_model3_err_{0} 
+             -o /scratch/madlab/crash/model3/lvl1_model3_out_{0} < {1}'.format(sid, 
+                                                                               script_file)
