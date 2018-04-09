@@ -334,8 +334,9 @@ def firstlevel_wf(subject_id,
                                                           'interscan_interval', 
                                                           'contrasts',
                                                           'film_threshold', 
-                                                          'functional_data', 'bases',
-                                                          'model_serial_correlations'], 
+                                                          'functional_data', 
+                                                          'bases',
+                                                          'model_serial_corr'], 
                                                 mandatory_inputs = True),
                               name = 'modelfit_inputspec')
     modelfit_inputspec.inputs.bases = {'dgamma':{'derivs': False}}
