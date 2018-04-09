@@ -210,6 +210,6 @@ for sub in subs:
 
 ## Final Notes
 * Each script to produce EV files will need to be customized to the precise analysis you wish to conduct. 
-* Each of the EV files will represent a regressors for the general linear model in the Level 1 script.
+* The EV files each represent a separate regressor for the general linear model in the Level 1 script.
 
  
