@@ -586,7 +586,8 @@ for i, sid in enumerate(subs):
 * **Method 1**: Navigate to the location of your output and error files: `/scratch/madlab/crash/model3/` and open both.
   - Output file: shows you the progress of the specific subject's job; can also provide information about problems with the pipeline.
   - Error file: displays possible errors like syntax or input/output problems.
-* **Method2**: Should you find a problem in your pipeline, but you don't know what's wrong... you have 2 choices:
+* **Method 2**: Should you find a problem in your pipeline, but you don't know what's wrong... you have 2 choices:
   - You can open and look at the crash file using `display_nipype_crash`. Crash files contain information about what is being fed into the node that failed.
   - Or you can look into the workflow files and find the same information in the `_report` folder for the failed node.
+### Once you have successfully submitted your level 1 analysis, prepare for a bit of a wait. It may take hours to complete. When it finishes, it is important to look at your output data to make sure it reflects your expectations. Check the copes as well as the design matrix. 
 
