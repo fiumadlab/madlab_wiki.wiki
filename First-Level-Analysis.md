@@ -381,7 +381,7 @@ def firstlevel_wf(subject_id,
     frstlvl_wf.connect(level1_design, 'ev_files', 
                        generate_model, 'ev_files')
 ```
-* Create a MapNode to estimate the model using FILMGLS and fit a design matrix to a voxel timeseries
+* Create a MapNode to estimate the model using FILMGLS and fit a design matrix to a voxel time-series:
 ```
     estimate_model = MapNode(FILMGLS(),
                              iterfield = ['design_file', 
@@ -403,4 +403,59 @@ def firstlevel_wf(subject_id,
     frstlvl_wf.connect(generate_model, 'con_file', 
                        estimate_model, 'tcon_file')
 ```
-  
+* Create a merge node to merge the contrasts - necessary for fsl 5.0.7 and greater:
+```
+    merge_contrasts = MapNode(Merge(2), 
+                              iterfield = ['in1'], 
+                              name = 'merge_contrasts')
+    frstlvl_wf.connect(estimate_model, 'zstats', 
+                       merge_contrasts, 'in1')
+```
+* Create a MapNode to transform the z-score to a p value using **pop_lambda**:
+```
+    z2pval = MapNode(ImageMaths(), 
+                     # Iterate over 'in_file' 
+                     iterfield = ['in_file'], 
+                     name='z2pval')
+    z2pval.inputs.environ = {'FSLOUTPUTTYPE': 'NIFTI_GZ'}
+    z2pval.inputs.ignore_exception = False
+    z2pval.inputs.op_string = '-ztop'
+    z2pval.inputs.output_type = 'NIFTI_GZ'
+    z2pval.inputs.suffix = '_pval'
+    z2pval.inputs.terminal_output = 'stream'
+    frstlvl_wf.connect(merge_contrasts, ('out', pop_lambda), 
+                       z2pval, 'in_file')
+```
+* Create an outputspec node using **IdentityInterface()** to receive information from estimate_model, merge_contrasts, z2pval, generate_model, and estimate_model:
+```
+    modelfit_outputspec = Node(IdentityInterface(fields = ['copes', 'varcopes', 
+                                                           'dof_file', 'pfiles',
+                                                           'parameter_estimates', 
+                                                           'zstats',
+                                                           'design_image', 
+                                                           'design_file', 
+                                                           'design_cov',
+                                                           'sigmasquareds'],
+                                                 mandatory_inputs = True),
+                               name = 'modelfit_outputspec')
+    frstlvl_wf.connect(estimate_model, 'copes', 
+                       modelfit_outputspec, 'copes')
+    frstlvl_wf.connect(estimate_model, 'varcopes', 
+                       modelfit_outputspec, 'varcopes')
+    frstlvl_wf.connect(merge_contrasts, 'out', 
+                       modelfit_outputspec, 'zstats')
+    frstlvl_wf.connect(z2pval, 'out_file', 
+                       modelfit_outputspec, 'pfiles')
+    frstlvl_wf.connect(generate_model, 'design_image', 
+                       modelfit_outputspec, 'design_image')
+    frstlvl_wf.connect(generate_model, 'design_file', 
+                       modelfit_outputspec, 'design_file')
+    frstlvl_wf.connect(generate_model, 'design_cov', 
+                       modelfit_outputspec, 'design_cov')
+    frstlvl_wf.connect(estimate_model, 'param_estimates', 
+                       modelfit_outputspec, 'parameter_estimates')
+    frstlvl_wf.connect(estimate_model, 'dof_file', 
+                       modelfit_outputspec, 'dof_file')
+    frstlvl_wf.connect(estimate_model, 'sigmasquareds', 
+                       modelfit_outputspec, 'sigmasquareds')
+```
