@@ -43,12 +43,9 @@ from nipype.interfaces.fsl.utils import ImageMaths
 from nipype.interfaces.io import DataSink
 from nipype.interfaces.utility import Merge
 ```
-*
+* First you will need to create the **subjectinfo()** function. With this function, you will create a "Bunch" for each run/set, for each subject. This will open the EV files and organize the onsets, durations, and amplitudes for each of the EV types -- which will be fed into the Nipype pipeline. 
+* Below you will see a complex set of condition statements concerning the number of each EV file: if the size does not equal at least 3 (one trial worth of info), it will not try to create an empty file (which would make the pipeline crash).
 ```
-###################
-#### Functions ####
-###################
-
 # Grab the first dimension of an array/matrix
 pop_lambda = lambda x : x[0]
 
@@ -68,36 +65,30 @@ def subjectinfo(subject_id):
         durations = []
         amplitudes = []
 
-
         # All EVs for *all before correct B* responses in the current run
-        data_all_before_B_corr = np.genfromtxt(base_proj_dir + 
-                                            '/{0}/MRthesis/model3/EVs/' +
-                                          run{1}_all_before_B_corr.txt'.format(subject_id,
-                                                                                                               curr_run), 
-                                                                                                               dtype = str)
-
-        # All EVs for *all before incorrect B* responses in the current run
+        data_before_B_corr = np.genfromtxt(base_proj_dir + 
+                             '/{0}/MRthesis/model3/EVs/' +
+                             r{1}_before_B_corr.txt'.format(subject_id,
+                                                            curr_run), 
+                                                            dtype = str)
+        # All EVs for all before incorrect B responses in the current run
         data_before_B_incorr = np.genfromtxt(base_proj_dir + 
-                                             '/{0}/MRthesis/model3/EVs/' +                                             
-                                             'r{1}_before_B_incorr.txt'.format(subject_id,
-                                                                               curr_run), 
-                                                                               dtype = str)
-        
+                               '/{0}/MRthesis/model3/EVs/' +                                             
+                                'r{1}_before_B_incorr.txt'.format(subject_id,
+                                                                  curr_run), 
+                                                                  dtype = str)        
         # All remaining responses in the current run
         data_all_remain = np.genfromtxt(base_proj_dir + 
-                                        '/{0}/MRthesis/model3/EVs/' +
-                                        r{1}_all_remain.txt'.format(subject_id,
-                                                                    curr_run), 
-                                                                    dtype = str)
+                          '/{0}/MRthesis/model3/EVs/' +
+                          r{1}_all_remain.txt'.format(subject_id,
+                                                      curr_run), 
+                                                      dtype = str)
         # All remaining responses in the current run
         data_nonresponse = np.genfromtxt(base_proj_dir + 
-                                         '/{0}/MRthesis/model3/EVs/' +
-                                         'r{1}_nonresponse.txt'.format(subject_id,
-                                                                       curr_run), 
-                                                                       dtype = str)
-
-        
-        
+                           '/{0}/MRthesis/model3/EVs/' +
+                           'r{1}_nonresponse.txt'.format(subject_id,
+                                                         curr_run), 
+                                                         dtype = str)        
         sequence = ['all_before_B']
         for curr_type in sequence:
             corr_array_name = eval('data_{0}_corr'.format(curr_type))
@@ -158,7 +149,7 @@ def subjectinfo(subject_id):
         durations.append(curr_durations)
         amplitudes.append(curr_amplitudes) 
 
-        # If any element in names is a list instead of a single value, for those elements
+        # If any element in names is a list instead of a single value
         if any(isinstance(el, list) for el in names):
             # Unpacks subarrays into one mega array!
             names = [el for sublist in names for el in sublist]  
@@ -180,3 +171,29 @@ def subjectinfo(subject_id):
                             regressor_names = None,
                             regressors = None))
     return output
+```
+*
+```
+# Function to obtain and create contrasts *flexibly* 
+def get_contrasts(subject_id, info):
+    contrasts = []
+    for i, j in enumerate(info):
+        curr_run_contrasts = [] 
+        cont_all = ['AllVsBase', 'T', j.conditions, 
+                    [1. / len(j.conditions)] * len(j.conditions)]
+        curr_run_contrasts.append(cont_all)
+        for curr_cond in j.conditions:
+            curr_cont = [curr_cond, 'T', [curr_cond], [1]]
+            curr_run_contrasts.append(curr_cont)
+
+        # If there exists trials in both B_after_A_corr and B_after_A_incorr    
+        if 'all_before_B_corr' in j.conditions and 'all_before_B_incorr' in j.conditions:
+            cont_all_corr_vs_all_incorr = ['all_corr_minus_all_incorr', 'T',       
+                                           ['all_before_B_corr','all_before_B_incorr'], 
+                                           [1, -1]]
+            cont_all_incorr_vs_all_corr = ['all_incorr_minus_all_corr', 'T', ['all_before_B_corr','all_before_B_incorr'], [-1, 1]]
+            curr_run_contrasts.append(cont_all_corr_vs_all_incorr)
+            curr_run_contrasts.append(cont_all_incorr_vs_all_corr) 
+        contrasts.append(curr_run_contrasts)
+    return contrasts
+```
