@@ -328,7 +328,7 @@ def firstlevel_wf(subject_id,
     frstlvl_wf.connect(motionnoise, 'subjinfo', 
                        specify_model, 'subject_info')
 ```
-* Basic interface class generates identity mappings
+* Basic interface class generates identity mappings:
 ```
     modelfit_inputspec = Node(IdentityInterface(fields = ['session_info', 
                                                           'interscan_interval', 
@@ -350,3 +350,19 @@ def firstlevel_wf(subject_id,
     frstlvl_wf.connect(specify_model, 'session_info', 
                        modelfit_inputspec, 'session_info')
 ```
+* Creates the node to generate the files needed for the FEAT model:
+```
+    level1_design = MapNode(Level1Design(),
+                            iterfield = ['contrasts', 'session_info'],
+                            name = 'level1_design')
+    level1_design.inputs.ignore_exception = False
+    frstlvl_wf.connect(modelfit_inputspec, 'interscan_interval', 
+                       level1_design, 'interscan_interval')
+    frstlvl_wf.connect(modelfit_inputspec, 'session_info', 
+                       level1_design, 'session_info')
+    frstlvl_wf.connect(modelfit_inputspec, 'contrasts', 
+                       level1_design, 'contrasts')
+    frstlvl_wf.connect(modelfit_inputspec, 'bases', 
+                       level1_design, 'bases')
+    frstlvl_wf.connect(modelfit_inputspec, 'model_serial_corr', 
+                       level1_design, 'model_serial_correlations')
