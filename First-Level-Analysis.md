@@ -10,17 +10,16 @@
 ```
 """
 =============================================================================
-wmaze_fMRI: Mandy Thesis -- Fixed before Conditional -- Model 3 Version 1.0.0
+wmaze_fMRI: Fixed before Conditional -- Model 3 Version 1.0.0
 =============================================================================
 First level workflow for UM GE 750 wmaze task data
 - WMAZE Model 3 Version 1.0.0
  1 - Normal general linear model (not LSS)
  0 - Does not account for the last three volumes (scanner artifacts)
  0 - No method to control or account for the last three volumes/trials
-     - EV Directory (Model3)--- /home/data/madlab/data/mri/wmaze/scanner_behav/WMAZE_001/MRthesis/model3
 - python wmaze_lvl1.py -s WMAZE_001
-                       -o /home/data/madlab/data/mri/wmaze/frstlvl/wmaze/model3_1-0-0/lvl1
-                       -w /home/data/madlab/scripts/wmaze/model3/model3_1-0-0/status/lvl1
+                       -o /home/data/madlab/data/mri/wmaze/frstlvl/wmaze/model3/lvl1
+                       -w /home/data/madlab/scripts/wmaze/model3/model3/status/lvl1
 **Note: DOF file is writing out in numpy hexadecimal format
     Example: 0x1.64p+7 
     print((1 + 6./0x10 + 4./0x100) * 2**7) = 178
