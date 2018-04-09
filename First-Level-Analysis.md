@@ -95,7 +95,8 @@ def subjectinfo(subject_id):
             incorr_array_name = eval('data_{0}_incorr'.format(curr_type))
             if incorr_array_name.size > 0: #MORE THAN ONE MISTAKE MADE
                 # Array to contain name of trial:  _corr 
-                curr_names = ['{0}_corr'.format(curr_type), '{0}_incorr'.format(curr_type)]
+                curr_names = ['{0}_corr'.format(curr_type), 
+                              '{0}_incorr'.format(curr_type)]
                 curr_corr_onsets = map(float, corr_array_name[:,0])
                 curr_corr_durations = map(float, corr_array_name[:,1])
                 curr_corr_amplitudes = map(float, corr_array_name[:,2])
@@ -172,7 +173,8 @@ def subjectinfo(subject_id):
                             regressors = None))
     return output
 ```
-*
+* Another necessary function is **get_contrasts()** -- this will be used to set the precise contrasts you desire in the statistical analysis.
+* The below example shows you one way to flexibly create contrasts when you cannot control the number of trials that fall into each (such as correct vs. incorrect).
 ```
 # Function to obtain and create contrasts *flexibly* 
 def get_contrasts(subject_id, info):
@@ -184,16 +186,86 @@ def get_contrasts(subject_id, info):
         curr_run_contrasts.append(cont_all)
         for curr_cond in j.conditions:
             curr_cont = [curr_cond, 'T', [curr_cond], [1]]
-            curr_run_contrasts.append(curr_cont)
-
-        # If there exists trials in both B_after_A_corr and B_after_A_incorr    
-        if 'all_before_B_corr' in j.conditions and 'all_before_B_incorr' in j.conditions:
-            cont_all_corr_vs_all_incorr = ['all_corr_minus_all_incorr', 'T',       
-                                           ['all_before_B_corr','all_before_B_incorr'], 
-                                           [1, -1]]
-            cont_all_incorr_vs_all_corr = ['all_incorr_minus_all_corr', 'T', ['all_before_B_corr','all_before_B_incorr'], [-1, 1]]
-            curr_run_contrasts.append(cont_all_corr_vs_all_incorr)
-            curr_run_contrasts.append(cont_all_incorr_vs_all_corr) 
+            curr_run_contrasts.append(curr_cont)   
+        if 'before_B_corr' in j.conditions and 'before_B_incorr' in j.conditions:
+            cont_corr_vs_incorr = ['corr_minus_incorr', 'T',       
+                                   ['before_B_corr','before_B_incorr'], 
+                                   [1, -1]]
+            cont_incorr_vs_corr = ['incorr_minus_corr', 'T', 
+                                   ['before_B_corr','before_B_incorr'], 
+                                   [-1, 1]]
+            curr_run_contrasts.append(cont_corr_vs_incorr)
+            curr_run_contrasts.append(cont_incorr_vs_corr) 
         contrasts.append(curr_run_contrasts)
     return contrasts
 ```
+* The **get_subs()** function is used to customizing the way the output files will be named.
+```
+def get_subs(cons):
+    subs = []
+    # For each run
+    for run_cons in cons:
+        run_subs = []
+        # For each contrast in the run
+        for i, con in enumerate(run_cons):
+            # Append a tuple containing "cope#" and "cope#+name" 
+            run_subs.append(('cope%d.'%(i + 1), 
+                             'cope%02d_%s.'%(i + 1, con[0])))
+            run_subs.append(('varcope%d.'%(i + 1), 
+                             'varcope%02d_%s.'%(i + 1, con[0])))
+            run_subs.append(('zstat%d.'%(i + 1), 
+                             'zstat%02d_%s.'%(i + 1, con[0])))
+            run_subs.append(('tstat%d.'%(i + 1), 
+                             'tstat%02d_%s.'%(i + 1, con[0])))
+        subs.append(run_subs)        
+    return subs
+```
+*
+```
+# Function for extracting the motion parameters from the noise files
+def motion_noise(subjinfo, files):
+    import numpy as np
+    motion_noise_params = []
+    motion_noi_par_names = []
+    # If each instance of files is not a list, make it one
+    if not isinstance(files, list):
+        files = [files]
+    # If each instance of subjinfo is not a list, make it one
+    if not isinstance(subjinfo, list):
+        subjinfo = [subjinfo]
+    # For each instance of files
+    for j,i in enumerate(files):
+        curr_mot_noi_par_names = ['Pitch (rad)', 'Roll (rad)', 'Yaw (rad)', 
+                                  'Tx (mm)', 'Ty (mm)', 'Tz (mm)',
+                                  'Pitch_1d', 'Roll_1d', 'Yaw_1d', 
+                                  'Tx_1d', 'Ty_1d', 'Tz_1d',
+                                  'Norm (mm)', 'LG_1stOrd', 'LG_2ndOrd', 
+                                  'LG_3rdOrd', 'LG_4thOrd']
+        # Numpy array of each motion noise files
+        a = np.genfromtxt(i)
+        motion_noise_params.append([[]] * a.shape[1])
+        # If there are more than 17 motion noise parameters
+        if a.shape[1] > 17:
+            # For those additional noise parameters over 17
+            for num_out in range(a.shape[1] - 17):
+                # Give it a name
+                out_name = 'out_{0}'.format(num_out + 1)
+                curr_mot_noi_par_names.append(out_name)
+        # For each instance in the second column of a
+        for z in range(a.shape[1]):
+            motion_noise_params[j][z] = a[:, z].tolist()
+        motion_noi_par_names.append(curr_mot_noi_par_names)
+    # For each instace of subjinfo    
+    for j,i in enumerate(subjinfo):
+        # If there are are no regressor names
+        if i.regressor_names == None: 
+            i.regressor_names = []
+        # If there are no regressors
+        if i.regressors == None: 
+            i.regressors = []
+        # For each instance of motion_noise_params 
+        # in the current iteration of subjinfo
+        for j3, i3 in enumerate(motion_noise_params[j]):
+            i.regressor_names.append(motion_noi_par_names[j][j3])
+            i.regressors.append(i3)            
+    return subjinfo
