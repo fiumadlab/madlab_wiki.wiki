@@ -46,9 +46,6 @@ from nipype.interfaces.utility import Merge
 * First you will need to create the **subjectinfo()** function. With this function, you will create a "Bunch" for each run/set, for each subject. This will open the EV files and organize the onsets, durations, and amplitudes for each of the EV types -- which will be fed into the Nipype pipeline. 
 * Below you will see a complex set of condition statements concerning the number of each EV file: if the size does not equal at least 3 (one trial worth of info), it will not try to create an empty file (which would make the pipeline crash).
 ```
-# Grab the first dimension of an array/matrix
-pop_lambda = lambda x : x[0]
-
 def subjectinfo(subject_id):
     import os
     from nipype.interfaces.base import Bunch
@@ -176,7 +173,6 @@ def subjectinfo(subject_id):
 * Another necessary function is **get_contrasts()** -- this will be used to set the precise contrasts you desire in the statistical analysis.
 * The below example shows you one way to flexibly create contrasts when you cannot control the number of trials that fall into each (such as correct vs. incorrect).
 ```
-# Function to obtain and create contrasts *flexibly* 
 def get_contrasts(subject_id, info):
     contrasts = []
     for i, j in enumerate(info):
@@ -199,7 +195,7 @@ def get_contrasts(subject_id, info):
         contrasts.append(curr_run_contrasts)
     return contrasts
 ```
-* The **get_subs()** function is used to customizing the way the output files will be named.
+* The **get_subs()** function is used to customizing the way the output files will be named:
 ```
 def get_subs(cons):
     subs = []
@@ -220,9 +216,8 @@ def get_subs(cons):
         subs.append(run_subs)        
     return subs
 ```
-*
+* The **motion_noise()** function extracts motion parameters from the noise files:
 ```
-# Function for extracting the motion parameters from the noise files
 def motion_noise(subjinfo, files):
     import numpy as np
     motion_noise_params = []
@@ -269,3 +264,9 @@ def motion_noise(subjinfo, files):
             i.regressor_names.append(motion_noi_par_names[j][j3])
             i.regressors.append(i3)            
     return subjinfo
+```
+* The final function grabs the first dimension of an array/matrix
+```
+pop_lambda = lambda x : x[0]
+```
+* 
