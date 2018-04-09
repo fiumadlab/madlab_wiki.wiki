@@ -583,7 +583,10 @@ for i, sid in enumerate(subs):
 
 # Monitoring & Debugging
 ### So you finally submitted that level 1 analysis and you think you're done, eh? Nope... if it seemingly works the first time, _be suspicious_. Fortunately, there are numerous ways to track the progress of your submitted jobs and debug as the need arises.
-* **Step 1**: Navigate to the location of your output and error files: `/scratch/madlab/crash/model3/` and open both.
+* **Method 1**: Navigate to the location of your output and error files: `/scratch/madlab/crash/model3/` and open both.
   - Output file: shows you the progress of the specific subject's job; can also provide information about problems with the pipeline.
   - Error file: displays possible errors like syntax or input/output problems.
+* **Method2**: Should you find a problem in your pipeline, but you don't know what's wrong... you have 2 choices:
+  - You can open and look at the crash file using `display_nipype_crash`. Crash files contain information about what is being fed into the node that failed.
+  - Or you can look into the workflow files and find the same information in the `_report` folder for the failed node.
 
