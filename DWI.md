@@ -1,14 +1,31 @@
 ## DTI PREP
-Full tutorial: https://www.nitrc.org/docman/view.php/283/893/quality_control_tutorial_for_DTI_draft_DEC23_pdf.pdf
 
 DTIPrep is a dMRI QC software platform developed to identify and correct all common, known dMRI artifacts. The QC process is separated into two phases: (1) a fully automatic phase for quality assessment and artifact correction/removal, and (2) a visual assessment phase for both the DWI volumes and the reconstructed DTI data. 
 
-the automatic QC phase performs the following steps 
+- Go to the dmri directory of a participant. Make sure the bvec and bval files are in the dmri folder.
+- In the dmri dir you should create a "dtiprep_nrrd" directory by typing: mkdir dtiprep_nrrd
+- while in the dmri dir and type the following command:
+
+bsub -q PQ_madlab -I DWIConvert --inputvolume YOUR(.nii)FILE --conversionMode FSLToNrrd --inputBValues YOUR(.bval)FILE --inputBVectors YOUR(.bvec)FILE --outputVolume PARTICIPANT#_dwi.nrrd
+
+- Now a nrrd file will be created. Make sure this .nrrd file goes into the dtiprep_nrrd folder. 
+- now type the command:
+ 
+bsub -q PQ_madlab -I DTIPrep
+
+- A GUI will open. Click file --> open DWI and choose your .nrrd file. 
+- Your dwi brain should show up. Make sure there are no chunks of brain missing. 
+- Next you need to do the QC. Click on the protocol tab, click default, insert all your scan parameters, and save the protocol somwhere in the participant folder. Load the protocol and click "Run By Protocol". This should take ~30 minutes. 
+- After this is done check the QCed filed in the .nrrd file. 
+
+More information about DTIprep: https://www.frontiersin.org/articles/10.3389/fninf.2014.00004/full
+
+the automatic QC phase performs the following steps: 
 
 1. DICOM to NRRD conversion 
 2. Image information checks (ensuring correct image dimensions, spacing, and orientation).
 3. Diffusion information checks (ensuring correct diffusion gradient orientations, gradient b-values).
-4. Rician noise removal on raw DWI volumes..
+4. Rician noise removal on raw DWI volumes.
 5. Inter-slice brightness artifact detection via normalized correlation analysis between successive slices within a single DWI volume.
 6. Interlaced correlation analysis for detection and removal of “venetian blind” artifacts and motion within a single DWI volume.
 7. Co-registration to an iterative average over all the baseline images.
