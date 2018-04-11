@@ -6,7 +6,7 @@ DTIPrep is a dMRI QC software platform developed to identify and correct all com
 - In the dmri dir you should create a "dtiprep_nrrd" directory by typing: mkdir dtiprep_nrrd
 - while in the dmri dir and type the following command:
 
-```bsub -q PQ_madlab -I DWIConvert --inputvolume YOUR(.nii)FILE --conversionMode FSLToNrrd --inputBValues YOUR(.bval)FILE --inputBVectors YOUR(.bvec)FILE --outputVolume PARTICIPANT#_dwi.nrrd```
+```bsub -q PQ_madlab -I DWIConvert --inputVolume YOUR(.nii)FILE --conversionMode FSLToNrrd --inputBValues YOUR(.bval)FILE --inputBVectors YOUR(.bvec)FILE --outputVolume PARTICIPANT#_dwi.nrrd```
 
 - Now a nrrd file will be created. Make sure this .nrrd file goes into the dtiprep_nrrd folder. 
 - now type the command:
