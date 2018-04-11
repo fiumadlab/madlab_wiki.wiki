@@ -10,9 +10,9 @@ DTIPrep is a dMRI QC software platform developed to identify and correct all com
 
 - Now a nrrd file will be created. Make sure this .nrrd file goes into the dtiprep_nrrd folder. 
 - now type the command:
-``` 
-bsub -q PQ_madlab -I DTIPrep
-```
+ 
+```bsub -q PQ_madlab -I DTIPrep```
+
 - A GUI will open. Click file --> open DWI and choose your .nrrd file. 
 - Your dwi brain should show up. Make sure there are no chunks of brain missing. 
 - Next you need to do the QC. Click on the protocol tab, click default, insert all your scan parameters, and save the protocol somwhere in the participant folder. Load the protocol and click "Run By Protocol". This should take ~30 minutes. 
