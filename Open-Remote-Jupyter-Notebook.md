@@ -33,6 +33,9 @@ Open up a terminal on your local machine (e.g., laptop) and access the port usin
 
 `ssh -N -f -L localhost:8888:localhost:7000 amattfel@hpclogin01.fiu.edu`
 
+Note: if the above command does not work, try the following one:
+`ssh -NfL 8888:localhost:7000 amattfeld@hpclogin02.fiu.edu`
+
 -N flag is used to tell SSH to NOT execute a remote command
 -f flag tells SSH to go into the background after the port forwards are established
 -L sets up the port forwards --> In the example above the first pair of localhost:8888 says to forward port 8888 on the local host (e.g. laptop) to the SSH port 22. The second pari of localhost:7000 says to have the ssh port 22 on the remote machine (e.g. cluster) be forward to port 7000 which is where the jupyter notebook is running.
