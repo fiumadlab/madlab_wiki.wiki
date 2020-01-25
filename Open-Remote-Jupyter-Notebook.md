@@ -59,7 +59,7 @@ On your local machine (e.g., laptop) open your preferred web browser (e.g., chro
 
 _Note: 8888 was arbitrarily chosen. You can use the same first port you used to forward your port. For instance, if you used: `ssh -N -f -L localhost:8010:localhost:7000 amattfel@hpclogin01.fiu.edu`, in the URL field you can type: `http://localhost:8010`_
 
-You should now see your jupyter notebooks on your local machine in your web browser. Sometimes JN will ask you for a token/password. If asked, refer back to the original terminal where you typed in `jupyter notebook --no-browser --port=7000`. Underneath,   If password protection has been enabled on the remote side you may need to type in a password.
+You should now see your jupyter notebooks on your local machine in your web browser. Sometimes JN will ask you for a token/password. If asked, refer back to the original terminal where you typed in `jupyter notebook --no-browser --port=7000`. Underneath, in the links offered to open the JN you will find the token requested (e.g., `token=1631393e136025fd9d36a3d18e7edcf517918bb24764357e`). If password protection has been enabled on the remote side you may need to type in a password. This can be set up on the same page.
 
 Check out [here](http://wisdomthroughknowledge.blogspot.com/2012/07/accessing-ipython-notebook-remotely.html) for original description on how to set this up.
 
