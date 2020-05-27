@@ -20,7 +20,7 @@ Welcome to the Memory and Development (MaD) Lab  at Florida International Univer
 ### Additional Data Analyses
 * [Creating Binarized ROI Files in AFNI](https://github.com/madlab-fiu/madlab_resources/wiki/binary_roi_files)
 ### Useful Information
-* [LSF Scheduler, Jobs, and Queues](https://github.com/madlab-fiu/madlab_resources/wiki/LSF-Scheduler-Jobs-and-Queues)
+* [SLURM Quickstart and Documentation] (https://slurm.schedmd.com/quickstart.html)
 * [Open Remote Jupyter Notebook](https://github.com/madlab-fiu/madlab_resources/wiki/Open-Remote-Jupyter-Notebook)
 * [R Statistical Programming Language](https://github.com/madlab-fiu/madlab_resources/wiki/R-Statistical-Programming)
 * [Setting up Miniconda Environments](https://github.com/madlab-fiu/madlab_resources/wiki/Miniconda-Environments)
